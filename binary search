@@ -1,0 +1,18 @@
+def binary_search(arr, target):
+    lb = 0
+    ub = len(arr) - 1
+
+    while lb <= ub:
+        mid = lb + (ub - lb) // 2  
+        if arr[mid] == target:
+            print(f"Found at index {mid}")
+            return
+        elif arr[mid] < target:
+            lb = mid + 1
+        else:
+            ub = mid - 1
+
+    print("Target not found in array")
+arr = [int(x) for x in input("Enter your array (space separated integers): ").split()]
+target = int(input("Enter the target value: "))
+binary_search(arr, target)
